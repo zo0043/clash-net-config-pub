@@ -1,0 +1,572 @@
+# 公共镜像：WARP 私钥已脱敏（替换为 REPLACE_WITH_YOUR_WARP_PRIVATE_KEY）；完整可用版见私有仓库 zo0043/clash-net-config@ca919b1e2ba965aadf187750328290939ae3f9ad
+# 自用网络配置（亚洲线路 + 自有 WARP）
+# 生成时间: 2026-12-29
+# 线路：40 条亚洲节点（JP 16 / SG 16 / KR 4 / HK 4），经云端以 https://cp.cloudflare.com/generate_204 实测连通后筛选
+# 组：亚洲自动（url-test 选最快）、WARP（fallback 按顺序切换：经日本中转 → 直连1/2/3）、默认出口（select）
+# WARP：自有免费账号，入口 162.159.192.1 / 162.159.192.214 / 162.159.195.1，端口 2408，MTU 1280
+# 私钥仅存于本私有仓库，请勿公开
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+profile:
+  store-selected: true
+  store-fake-ip: true
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  force-dns-mapping: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+      - 443
+      - 8443
+    QUIC:
+      ports:
+      - 443
+      - 8443
+  skip-domain:
+  - +.push.apple.com
+proxies:
+- name: 🇯🇵 JP-01
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 47.74.9.21
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-02
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 163.8.44.9
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+- name: 🇰🇷 KR-01
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 800
+  server: 129.154.61.196
+  skip-cert-verify: false
+  sub_tag: M003-260806
+  tls: false
+  type: vmess
+  udp: true
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  xudp: true
+  packet-encoding: xudp
+  servername: 129.154.61.196
+- name: 🇰🇷 KR-02
+  cipher: aes-256-cfb
+  password: 1234!@#$
+  port: 1774
+  server: 49.254.204.133
+  sub_tag: B007-260618
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-01
+  server: 91.124.168.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- client-fingerprint: chrome
+  name: 🇭🇰 HK-01
+  network: ws
+  port: 48826
+  server: 202.85.53.7
+  servername: 202.85.53.7
+  tls: false
+  type: vless
+  udp: true
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  ws-opts:
+    headers:
+      Host: 202.85.53.7
+    path: /?ed=2560
+- name: 🇸🇬 SG-02
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.74
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- type: ss
+  name: 🇸🇬 SG-03
+  server: 158.173.142.209
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- name: 🇸🇬 SG-04
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 147.136.86.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-05
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 147.136.86.9
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-06
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 217.119.143.11
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-03
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.15.55
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-07
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 217.119.143.20
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇭🇰 HK-02
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 138.199.62.226
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-04
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.9
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-05
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 47.91.18.202
+  sub_tag: B006-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-06
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.3.160
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+- name: 🇭🇰 HK-03
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 87.83.171.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-07
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 136.176.200.9
+  sub_tag: C001-260618
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-08
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.80
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-08
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 136.176.200.18
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: 🇯🇵 JP-09
+  password: '123456'
+  port: 5555
+  server: 8.216.9.151
+  type: ss
+- name: 🇸🇬 SG-09
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.134.118.18
+  sub_tag: C001-260618
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-10
+  server: 158.173.142.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇯🇵 JP-10
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.209.249.205
+  sub_tag: B006-260618
+  type: ss
+  udp: true
+- name: 🇭🇰 HK-04
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-11
+  server: 149.88.106.74
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇯🇵 JP-11
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-12
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.209.198.176
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-12
+  network: ws
+  port: 2053
+  server: 217.142.185.237
+  tls: false
+  type: vless
+  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
+  ws-opts:
+    headers:
+      Host: 217.142.185.237
+    path: /
+- name: 🇰🇷 KR-03
+  alterId: 0
+  cipher: auto
+  network: ws
+  port: 80
+  server: 132.145.80.230
+  skip-cert-verify: false
+  sub_tag: M003-260806
+  tls: false
+  type: vmess
+  udp: true
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  ws-opts:
+    headers:
+      Host: 132.145.80.230
+    path: /cctv13.m3u8
+  xudp: true
+  packet-encoding: xudp
+  servername: 132.145.80.230
+- name: 🇸🇬 SG-13
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.18
+  sub_tag: Z001-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-13
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.5.230
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-14
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 87.229.48.9
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+- name: 🇸🇬 SG-15
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.110.49.18
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+- type: ss
+  name: 🇰🇷 KR-04
+  server: 202.50.253.36
+  port: 2999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- name: 🇸🇬 SG-16
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 164.37.216.9
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-14
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.27
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-15
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 47.74.27.11
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+- name: 🇯🇵 JP-16
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.16.102
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+- type: wireguard
+  port: 2408
+  ip: 172.16.0.2
+  private-key: REPLACE_WITH_YOUR_WARP_PRIVATE_KEY
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns: &id001
+  - 1.1.1.1
+  - 8.8.8.8
+  persistent-keepalive: 25
+  name: WARP-经日本中转
+  server: 162.159.192.1
+  dialer-proxy: 日本中转
+- type: wireguard
+  port: 2408
+  ip: 172.16.0.2
+  private-key: REPLACE_WITH_YOUR_WARP_PRIVATE_KEY
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns: *id001
+  persistent-keepalive: 25
+  name: WARP-直连1 (162.159.192.1)
+  server: 162.159.192.1
+- type: wireguard
+  port: 2408
+  ip: 172.16.0.2
+  private-key: REPLACE_WITH_YOUR_WARP_PRIVATE_KEY
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns: *id001
+  persistent-keepalive: 25
+  name: WARP-直连2 (162.159.192.214)
+  server: 162.159.192.214
+- type: wireguard
+  port: 2408
+  ip: 172.16.0.2
+  private-key: REPLACE_WITH_YOUR_WARP_PRIVATE_KEY
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns: *id001
+  persistent-keepalive: 25
+  name: WARP-直连3 (162.159.195.1)
+  server: 162.159.195.1
+proxy-groups:
+- name: 亚洲自动
+  type: url-test
+  proxies:
+  - 🇯🇵 JP-01
+  - 🇯🇵 JP-02
+  - 🇰🇷 KR-01
+  - 🇰🇷 KR-02
+  - 🇸🇬 SG-01
+  - 🇭🇰 HK-01
+  - 🇸🇬 SG-02
+  - 🇸🇬 SG-03
+  - 🇸🇬 SG-04
+  - 🇸🇬 SG-05
+  - 🇸🇬 SG-06
+  - 🇯🇵 JP-03
+  - 🇸🇬 SG-07
+  - 🇭🇰 HK-02
+  - 🇯🇵 JP-04
+  - 🇯🇵 JP-05
+  - 🇯🇵 JP-06
+  - 🇭🇰 HK-03
+  - 🇯🇵 JP-07
+  - 🇸🇬 SG-08
+  - 🇯🇵 JP-08
+  - 🇯🇵 JP-09
+  - 🇸🇬 SG-09
+  - 🇸🇬 SG-10
+  - 🇯🇵 JP-10
+  - 🇭🇰 HK-04
+  - 🇸🇬 SG-11
+  - 🇯🇵 JP-11
+  - 🇯🇵 JP-12
+  - 🇸🇬 SG-12
+  - 🇰🇷 KR-03
+  - 🇸🇬 SG-13
+  - 🇯🇵 JP-13
+  - 🇸🇬 SG-14
+  - 🇸🇬 SG-15
+  - 🇰🇷 KR-04
+  - 🇸🇬 SG-16
+  - 🇯🇵 JP-14
+  - 🇯🇵 JP-15
+  - 🇯🇵 JP-16
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  tolerance: 50
+  timeout: 5000
+  lazy: true
+- name: 日本中转
+  type: url-test
+  proxies:
+  - 🇯🇵 JP-01
+  - 🇯🇵 JP-02
+  - 🇯🇵 JP-03
+  - 🇯🇵 JP-04
+  - 🇯🇵 JP-05
+  - 🇯🇵 JP-06
+  - 🇯🇵 JP-07
+  - 🇯🇵 JP-08
+  - 🇯🇵 JP-10
+  - 🇯🇵 JP-11
+  - 🇯🇵 JP-12
+  - 🇯🇵 JP-13
+  - 🇯🇵 JP-14
+  - 🇯🇵 JP-15
+  - 🇯🇵 JP-16
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  tolerance: 50
+  timeout: 5000
+  lazy: false
+- name: WARP
+  type: fallback
+  proxies:
+  - WARP-经日本中转
+  - WARP-直连1 (162.159.192.1)
+  - WARP-直连2 (162.159.192.214)
+  - WARP-直连3 (162.159.195.1)
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  timeout: 5000
+  lazy: false
+- name: 默认出口
+  type: select
+  proxies:
+  - 亚洲自动
+  - WARP
+rules:
+- GEOSITE,private,DIRECT
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- DOMAIN-SUFFIX,local,DIRECT
+- GEOSITE,cn,DIRECT
+- DOMAIN-SUFFIX,cn,DIRECT
+- GEOIP,CN,DIRECT,no-resolve
+- MATCH,默认出口
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  - localhost.ptlogin2.qq.com
+  - +.push.apple.com
+  - time.*.apple.com
+  - +.ntp.org
+  - stun.*.*
+  - stun.*.*.*
+  respect-rules: true
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  direct-nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  - 223.5.5.5
+  - 119.29.29.29
+tun:
+  enable: true
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+  - any:53
+  mtu: 1500
+  device: utun1500
